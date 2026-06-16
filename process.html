@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOMODESIGNLAB - CONTACT</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+
+    <link rel="stylesheet" href="./processcss/process.css">
+</head>
+<body>
+
+    <!-- 헤더 -->
+    <header class="header">
+        <a href="index.html" class="logo">MOMODESIGNLAB</a>
+        <nav class="nav">
+            <a href="about.html">ABOUT</a>
+            <a href="porto.html">PORTOFOLIO</a>
+            <a href="process.html">PROCESS</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+        <div class="header-btn">
+            <button class="consult-btn">상담하기</button>
+        </div>
+    </header>
+
+    <section class="intro-section">
+        <svg class="vector-bg" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <line x1="705" y1="0" x2="705" y2="150" stroke="#000000" stroke-width="0.8" opacity="0.25"/>
+            <line x1="710" y1="410" x2="710" y2="600" stroke="#000000" stroke-width="0.8" opacity="0.25"/>
+            <path d="M-50,270 C300,320 400,100 705,150" stroke="#000000" stroke-width="0.8" opacity="0.25"/>
+            <path d="M710,410 C900,320 1100,450 1500,280" stroke="#000000" stroke-width="0.8" opacity="0.25"/>
+        </svg>
+
+        <div class="intro-title-area">
+            <h1 class="main-title">
+                <span class="orange-quote">“</span> PROCESS <span class="orange-quote">”</span>
+            </h1>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <div class="process-container">
+            
+            <div class="process-row">
+                <div class="process-num">01</div>
+                <div class="process-text">
+                    <h3>Project Overview</h3>
+                    <p>브랜드 아이덴티티를 기반으로 웹 디자인을 진행한 프로젝트입니다.</p>
+                </div>
+            </div>
+
+            <div class="process-row">
+                <div class="process-num">02</div>
+                <div class="process-text">
+                    <h3>Problem</h3>
+                    <p>기존 디자인은 가독성이 낮고 사용자 흐름이 명확하지 않았습니다.</p>
+                </div>
+            </div>
+
+            <div class="process-row">
+                <div class="process-num">03</div>
+                <div class="process-text">
+                    <h3>Research</h3>
+                    <p>유사 브랜드 및 트렌드를 분석하여 방향성을 설정했습니다.</p>
+                </div>
+            </div>
+
+            <div class="process-row">
+                <div class="process-num">04</div>
+                <div class="process-text">
+                    <h3>Concept</h3>
+                    <p>Contrast를 중심으로 CLEAN / NOIR 컨셉을 도출했습니다.</p>
+                </div>
+            </div>
+
+            <div class="process-row">
+                <div class="process-num">05</div>
+                <div class="process-text">
+                    <h3>Design</h3>
+                    <p>레이아웃과 타이포그래피를 정리하고 시각적 균형을 맞췄습니다.</p>
+                </div>
+            </div>
+
+            <div class="process-row">
+                <div class="process-num">06</div>
+                <div class="process-text">
+                    <h3>Result</h3>
+                    <p>사용자 흐름이 개선되고 브랜드 이미지가 강화되었습니다.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="#">이용약관</a>
+                <span class="bar">|</span>
+                <a href="#">개인정보처리방침</a>
+            </div>
+            <p class="instagram-handle">@ momodesignlab</p>
+            
+            <div class="company-info">
+                <p>모모디자인</p>
+                <p>TEL : 1588-3123</p>
+                <p>momodesignlab@naver.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. 스크롤을 감지해서 투명도를 켜주는 옵저버 정의
+        const processObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // 화면에 들어오면 요소를 투명도 0에서 1로 깨워줍니다!
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { 
+            threshold: 0.1 // 리스트가 화면에 10%만 보여도 바로 등장시킵니다
+        });
+
+        // 2. 메인의 .gallery-wrap 대신, 실제 새 리스트들(.process-row)을 찾아서 연결!
+        const processRows = document.querySelectorAll('.process-row');
+        processRows.forEach(row => {
+            processObserver.observe(row);
+        });
+    </script>
+</body>
+</html>

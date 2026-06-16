@@ -1,0 +1,1006 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Montserrat:wght@400;700&display=swap');
+
+/* =================================================================
+   [0] 전체 초기화 및 공통 스타일
+==================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    color: #333333; /* 기본 바디 텍스트 가독성을 위해 어두운 톤으로 변경 */
+    overflow-x: hidden;
+    background-color: #ffffff;
+}
+
+/* =================================================================
+   [1] GNB 상단 헤더 영역
+==================================================================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 5%;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95); /* 미니멀 무드에 맞춰 흰색 반투명으로 세련되게 변경 */
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.logo {
+    color: #111111;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none !important; /* 밑줄 강제 제거 */
+    color: #111111 !important;        /* 밑줄 색상도 글자색을 따라가도록 강제 */
+    cursor: pointer;
+}
+
+.nav a {
+    color: #555555;
+    text-decoration: none;
+    margin: 0 40px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav a:hover {
+    color: #E06C35;
+}
+
+.consult-btn {
+    background-color: #E06C35;
+    color: #ffffff;
+    border: none;
+    padding: 10px 25px;
+    text-align: center;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.consult-btn:hover {
+    transform: scale(1.05);
+    background-color: #b84f20;
+}
+
+/* ==========================================
+   3. 메인 히어로 섹션 스타일
+   ========================================== */
+/* ==========================================
+   2. 메인 히어로 섹션 (자동 슬라이드 반영 최종본)
+   ========================================== */
+.hero-section {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding-left: 10%;
+}
+
+/* 슬라이더 전체 큰 틀 */
+.hero-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
+}
+
+/* 개별 슬라이드 사진 설정 */
+.hero-slider .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0; 
+    transition: opacity 1.2s ease-in-out; /* 스르륵 겹치며 바뀌는 시간 */
+}
+
+/* 감성적인 linear-gradient 불투명도 조절 필터 */
+.hero-slider .slide::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(194, 193, 193, 0.6), rgba(0, 0, 0, 0.726));
+}
+
+/* 활성화 상태 노출 */
+.hero-slider .slide.active {
+    opacity: 1;
+}
+
+/* 콘텐츠 영역 */
+.hero-content {
+    position: relative;
+    z-index: 2; 
+    color: #ffffff;
+    max-width: 600px;
+}
+
+.main-title {
+    font-size: 80px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.sub-title {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 40px;
+    font-weight: 300;
+    animation: fadeInUp 1s ease-out 0.3s forwards;
+    opacity: 0;
+}
+
+.cta-btn {
+    display: inline-block;
+    background-color: #E06C35;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px 35px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(224, 108, 53, 0.3);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    animation: fadeInUp 1s ease-out 0.6s forwards;
+    opacity: 0;
+}
+
+.cta-btn:hover {
+    background-color: #c95927;
+    transform: translateY(-2px);
+}
+
+/* 하단 선 4개 배치 레이아웃 */
+.slider-indicators {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px; 
+    z-index: 3; 
+}
+
+/* 인디케이터 기본 선 스타일 */
+.indicator {
+    width: 35px;
+    height: 3px; 
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, width 0.3s ease; 
+}
+
+/* 현재 켜진 슬라이드 순서의 선 효과 */
+.indicator.active {
+    background-color: #ffffff; 
+    width: 55px; /* 활성화 시 부드럽게 쫙 길어지는 효과 */
+}
+
+/* 타이틀 글씨 애니메이션 정의 Keyframes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   4. 상세페이지 (Projects) 섹션 스타일
+   ========================================== */
+.projects-section {
+    width: 100%;
+    background-color: #AC9A8B;
+    padding: 100px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.projects-container {
+    width: 100%;
+    max-width: 1600px;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin:0 auto;
+}
+
+.projects-header {
+    width: 100%;
+    text-align: left;
+}
+
+.title-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 8px;
+}
+
+.title-row h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.title-row .line {
+    flex-grow: 1;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.projects-header .subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==========================================
+   5. 전후 비교 슬라이더 메커니즘
+   ========================================== */
+.comparison-slider {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    margin-bottom: 10px;
+}
+
+.image-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.image-before {
+    z-index: 2;
+    width: 50%; /* 자바스크립트로 유동적 제어 */
+}
+
+.image-after {
+    z-index: 1;
+}
+
+.slider-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background-color: #ffffff;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.slider-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 46px;
+    height: 46px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    cursor: ew-resize;
+    z-index: 4;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.slider-handle:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    background-color: #f7f7f7;
+}
+
+.slider-handle::before {
+    content: "↔";
+    color: #AC9A8B;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.helper-text {
+    width: 100%;          /* 💡 글자 박스가 가로 전체를 다 차지하도록 설정 */
+    text-align: center;   /* 💡 박스가 넓어졌으니 글자를 완벽하게 정중앙 정렬! */
+    
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin: -10px 0 10px 0;
+    font-weight: 300;
+}
+
+/* ==========================================
+   6. 하단 감성 카드 및 오버레이 문구
+   ========================================== */
+.bottom-section {
+    margin-top: 130px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.cards-grid {
+    position: relative;
+    display: flex;            /* 가로 정렬을 위해 Flex 사용 */
+    flex-wrap: nowrap;        /* 💡 절대 아래 줄로 떨어지지 않게 설정 (핵심) */
+    justify-content: center;   /* 정중앙 정렬 */
+    gap: 20px;
+    width: 100%;
+    /* overflow-x: auto; */   /* 💡 만약 박스 안에서만 가로 스크롤이 되게 하려면 이 주석을 푸세요 */
+}
+
+.card {
+    width: 500px;             /* 가로 500px 고정 */
+    flex-shrink: 0;           /* 💡 화면이 좁아져도 카드가 절대 찌그러지지 않도록 방지 (핵심) */
+    
+    height: 380px;
+    border-radius: 10px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(172, 154, 139, 0.45);
+    backdrop-filter: blur(8px) grayscale(20%);
+    transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.card:hover::after {
+    background-color: rgba(172, 154, 139, 0.15);
+    backdrop-filter: blur(0px) grayscale(0%);
+}
+
+.overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    text-align: center;
+    z-index: 5;
+    pointer-events: none;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #ffffff;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+.btn-container {
+    padding-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.view-more-btn {
+    background-color: #E06C35;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(224, 108, 53, 0.25);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.view-more-btn:hover {
+    background-color: #c95927;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   9. 무료 상담 배너 & PROCESS 섹션 스타일
+   ========================================== */
+.process-section {
+    width: 100%;
+    background-color: #AC9A8B; /* 일관성 있는 브라운 배경색 */
+    padding: 60px 0 120px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 100px; /* 배너와 프로세스 사이의 여백 */
+}
+
+/* 상단 라운드 무료상담 배너 */
+.consult-banner-card {
+    width: 100%;
+    max-width: 1100px;
+    background-color: #C0B2A6; /* 시안 특유의 살짝 더 밝은 밀크티/베이지 톤 */
+    border-radius: 60px; /* 양끝이 둥근 모서리 */
+    padding: 50px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.banner-text h3 {
+    font-size: 2rem;
+    font-weight: 500;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+/* 주황색 '무료 상담' 강조 포인트 */
+.banner-text h3 .highlight {
+    color: #E06C35; /* 시안 시그니처 오렌지 */
+    font-weight: 700;
+}
+
+.banner-text p {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 300;
+}
+
+/* 배너 내부 상담 신청하기 버튼 */
+.banner-btn {
+    background-color: #E06C35;
+    color: #ffffff; /* 텍스트 주황색 포인트 */
+    text-decoration: none;
+    padding: 16px 36px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.banner-btn:hover {
+     background-color: #c95927;
+    transform: translateY(-2px);
+}
+
+/* PROCESS 영역 전체 틀 */
+.process-container {
+    padding-top: 70px;
+    width: 100%;
+    max-width: 1600px;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+/* 프로세스 타이틀 헤더 */
+.process-header {
+    width: 100%;
+}
+
+.process-header h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.process-header .subtitle {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.title-line {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 4단계 스텝 가로 배치 그리드 */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 무조건 한 줄에 4칸 일렬 배치 */
+    gap: 30px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* 주황색 포인트 동그라미 */
+.step-dot {
+    width: 20px;
+    height: 20px;
+    background-color: #E06C35;
+    border-radius: 50%;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.step-number {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.step-desc {
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+/* 하단 3가지 수치 마케팅 영역 (수정본) */
+.counter-section {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    
+    /* 💡 위쪽 프로세스 영역과 거리를 더 띄우기 위해 여백을 크게 키웠습니다. */
+    margin-top: 70px; 
+    padding-top: 230px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15); /* 경계선 살짝 추가 */
+}
+
+.counter-item {
+    text-align: center;
+}
+
+.counter-number {
+    font-family: 'Montserrat', sans-serif;
+    
+    /* 💡 숫자가 눈에 확 띄도록 기존 3.5rem에서 4.5rem으로 대폭 키웠습니다! */
+    font-size: 100px; 
+    font-weight: 900;
+    color: #E06C35; /* 오렌지 포인트 컬러 */
+    margin-bottom: 20px;
+    line-height: 1;
+}
+
+.counter-label {
+    font-size: 1.15rem; /* 글씨 아주 살짝 키움 */
+    color: #ffffff;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+/* 모바일 반응형 여백 조정 */
+@media (max-width: 900px) {
+    .counter-section {
+        margin-top: 80px;
+        flex-direction: column;
+        gap: 50px;
+    }
+    .counter-number {
+        font-size: 3.8rem;
+    }
+}
+
+/* ==========================================
+   10. 프로세스 섹션 반응형 (태블릿/모바일)
+   ========================================== */
+@media (max-width: 900px) {
+    .consult-banner-card {
+        flex-direction: column; /* 모바일에선 세로로 배치 */
+        text-align: center;
+        gap: 30px;
+        border-radius: 40px;
+        padding: 40px 5%;
+    }
+    
+    .steps-grid {
+        grid-template-columns: repeat(2, 1fr); /* 태블릿에서는 2열 2줄 배치 */
+        gap: 40px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .banner-text h3 {
+        font-size: 1.6rem;
+    }
+    
+    .steps-grid {
+        grid-template-columns: 1fr; /* 모바일에서는 깔끔하게 1열 세로 배치 */
+    }
+    
+    .counter-section {
+        flex-direction: column; /* 수치 영역 모바일 세로 배치 */
+        gap: 40px;
+    }
+    
+    .counter-number {
+        font-size: 2.8rem;
+    }
+}
+
+/* ==========================================
+   11. CONTACT 섹션 스타일 (오시는 길)
+   ========================================== */
+.contact-section {
+    width: 100%;
+    background-color: #AC9A8B; /* 기본 배경 브라운 유지 */
+    padding: 170px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.contact-container {
+    width: 100%;
+    max-width: 1600px; /* 앞서 설정한 시원한 와이드 가로 폭 통일 */
+    padding: 0 40px;
+    display: flex; /* 가로 2단 분할 구조 */
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+}
+
+/* 왼쪽 정보 영역 */
+.contact-info {
+    flex: 1;
+    max-width: 500px;
+}
+
+.contact-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 25px;
+    margin-bottom: 40px;
+}
+
+.contact-header h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.contact-header .subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 400;
+}
+
+.info-body {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-title {
+    font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.info-text {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 300;
+}
+
+/* 오른쪽 지도 영역 */
+.contact-map {
+    flex: 1.3;
+    width: 100%;
+}
+
+.map-box {
+    width: 100%;
+    height: 480px;
+    border-radius: 24px;
+    background-color: #e5e3df; /* 임시 배경색 */
+    /* 💡 실제 지도를 이미지로 넣으실 경우 아래 경로를 수정해 주거나 iframe을 넣으시면 됩니다 */
+    background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80'); 
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================
+   12. 하단 푸터 (Footer) 스타일
+   ========================================== */
+.footer {
+    width: 100%;
+    background-color: #17120E; /* 시안 특유의 아주 짙은 딥 브라운/블랙 컬러 */
+    padding: 80px 0 60px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.footer-container {
+    width: 100%;
+    max-width: 1600px;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 푸터 상단 CTA */
+.footer-top {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.footer-top h3 {
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.footer-top h3 .highlight {
+    color: #E06C35; /* 오렌지 포인트 */
+    font-weight: 700;
+}
+
+.footer-consult-btn {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #333333;
+    text-decoration: none;
+    padding: 14px 40px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-consult-btn:hover {
+    transform: translateY(-2px);
+    background-color: #f7f7f7;
+}
+
+/* 푸터 중간 SNS 영역 */
+.footer-sns {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.sns-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    transition: color 0.2s ease;
+}
+
+.sns-item:hover {
+    color: #E06C35;
+}
+
+/* 임시 소셜 아이콘 모양 원형 (폰트어썸 아이콘을 안 쓸 경우를 대비한 가상 원형 배경) */
+.sns-item::after {
+    content: "";
+    width: 40px;
+    height: 40px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    opacity: 0.9;
+    background-size: 60%;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.2s ease;
+}
+.sns-item:hover::after { transform: scale(1.1); }
+
+/* 각 SNS 아이콘 임시 구별용 플레이스홀더 아이콘 (원하시는 이미지 아이콘으로 대체 가능) */
+.sns-item:nth-child(1)::after { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2317120E"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>'); }
+.sns-item:nth-child(2)::after { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2317120E"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>'); }
+.sns-item:nth-child(3)::after { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2317120E"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>'); }
+.sns-item:nth-child(4)::after { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2317120E"><path d="M12 2c5.522 0 10 3.978 10 8.889 0 3.122-1.922 5.878-4.833 7.422l.833 3.078c.056.2-.111.389-.311.311l-3.644-2.422c-.667.111-1.356.178-2.044.178-5.522 0-10-3.978-10-8.889s4.478-8.889 10-8.889z"/></svg>'); }
+
+.footer-line {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin-bottom: 35px;
+}
+
+/* 푸터 하단 카피라이팅 및 정보 */
+.footer-bottom {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 300;
+}
+
+.footer-links .bar {
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 0.8rem;
+}
+
+.copyright {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 400;
+}
+
+.company-details {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.company-details p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   13. CONTACT & FOOTER 반응형 레이아웃
+   ========================================== */
+@media (max-width: 900px) {
+    .contact-container {
+        flex-direction: column; /* 모바일/태블릿 가로 분할 취소 */
+        align-items: stretch;
+        gap: 40px;
+        padding: 0 20px;
+    }
+    
+    .contact-info {
+        max-width: 100%;
+    }
+    
+    .map-box {
+        height: 320px; /* 지도를 조금 아담하게 조절 */
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-top h3 {
+        font-size: 1.4rem;
+    }
+    .footer-sns {
+        gap: 25px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   7. 공통 키프레임 애니메이션
+   ========================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   8. 반응형 레이아웃 (태블릿 / 모바일)
+   ========================================== */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+    .header {
+        padding: 20px 5%;
+    }
+    .nav {
+        display: none; /* 모바일 가독성을 위해 간이 네비게이션 숨김 처리 */
+    }
+    .comparison-slider {
+        height: 350px;
+    }
+    .cards-grid {
+        flex-wrap: wrap; /* 모바일에서는 카드들이 아래로 내려가도록 허용 */
+        gap: 15px;
+    }
+    .card {
+        height: 250px;
+    }
+    .overlay-text {
+        font-size: 1.25rem;
+    }
+}

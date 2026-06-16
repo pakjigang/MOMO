@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Montserrat:wght@400;700&display=swap');
+
+/* =================================================================
+   [0] 전체 초기화 및 공통 스타일
+==================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    color: #333333; /* 기본 바디 텍스트 가독성을 위해 어두운 톤으로 변경 */
+    overflow-x: hidden;
+    background-color: #ffffff;
+}
+
+/* =================================================================
+   [1] GNB 상단 헤더 영역
+==================================================================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 5%;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95); /* 미니멀 무드에 맞춰 흰색 반투명으로 세련되게 변경 */
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.logo {
+    color: #111111;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none !important; /* 밑줄 강제 제거 */
+    color: #111111 !important;        /* 밑줄 색상도 글자색을 따라가도록 강제 */
+    cursor: pointer;
+}
+
+.nav a {
+    color: #555555;
+    text-decoration: none;
+    margin: 0 40px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav a:hover {
+    color: #E06C35;
+}
+
+.consult-btn {
+    background-color: #E06C35;
+    color: #ffffff;
+    border: none;
+    padding: 10px 25px;
+    text-align: center;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.consult-btn:hover {
+    transform: scale(1.05);
+    background-color: #b84f20;
+}
+
+/* =================================================================
+   [2] 포트폴리오 인트로 영역
+==================================================================== */
+.intro-section {
+    position: relative;
+    width: 100%;
+    height: 900px;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 52px;
+}
+
+.vector-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.intro-title-area {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.main-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 70px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #000000;
+}
+
+.orange-quote {
+    color: #E06C35;
+    display: inline-block;
+    margin: 0 8px;
+    font-family: sans-serif;
+}
+
+/* =================================================================
+   [4] CONTACT 페이지 전용 스타일 & 고급 입체 애니메이션
+==================================================================== */
+.contact-section {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 60px 0 150px 0;
+}
+
+.contact-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* --- 상단 영역 (정보 + 지도) --- */
+.contact-top-area {
+    display: flex;
+    gap: 80px;
+    margin-bottom: 140px;
+    
+    /* 💡 초기 상태: 약간 아래에 숨고 투명하게 */
+    opacity: 0;
+    transform: translateY(40px);
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.5s ease;
+}
+
+.contact-info-box {
+    flex: 1;
+    border-left: 2px solid #E06C35; /* 왼쪽 시그니처 오렌지 세로 라인 */
+    padding-left: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 40px;
+    letter-spacing: -0.5px;
+}
+
+.contact-brand .orange-text {
+    color: #E06C35;
+    font-weight: 500;
+    letter-spacing: 0.7px;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.info-val {
+    font-size: 15px;
+    color: #555555;
+    font-weight: 400;
+}
+
+/* 지도 박스 레이아웃 조율 */
+.contact-map-box {
+    flex: 1.5;
+    height: 380px;
+    background-color: #f9f9f9;
+    border: 1px solid #e9e9e9;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.mock-map {
+    width: 100%;
+    height: 100%;
+    background-image: url('../img/map-sample.png'); /* FGVB.PNG 매핑 공간 */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #cccccc;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* --- 하단 영역 (입력 폼) --- */
+.contact-bottom-area {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+    
+    /* 💡 초기 상태: 더 아래쪽 묵직한 대기 상태 */
+    opacity: 0;
+    transform: translateY(60px);
+    transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.6s ease;
+}
+
+.contact-title-area {
+    margin-bottom: 50px;
+}
+
+.contact-title-area h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #111111;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+}
+
+.contact-title-area p {
+    font-size: 16px;
+    color: #666666;
+}
+
+.contact-title-area .orange-bold {
+    color: #E06C35;
+    font-weight: 700;
+}
+
+/* 입력 필드 스펙 */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    padding: 20px 25px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px; /* 기획서 디자인에 맞춘 미니멀 칼각 반반경 */
+    font-size: 15px;
+    color: #111111;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    border-color: #E06C35;
+    box-shadow: 0 4px 12px rgba(224, 108, 53, 0.05);
+}
+
+/* 블랙 알약 버튼 */
+.submit-btn {
+    width: 100%;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 18px 0;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #E06C35;
+}
+
+/* =================================================================
+   ✨ 스크롤 작동 시 깨어나는 애니메이션 액션 클래스
+==================================================================== */
+/* 상단 정보 영역 활성화 */
+.contact-top-area.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 하단 폼 영역 활성화 (미세한 시차 딜레이로 잡지 넘기듯 우아하게 안착) */
+.contact-bottom-area.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.25s; 
+}
+
+/* 반응형 브레이크포인트 단면 편집 */
+@media (max-width: 968px) {
+    .contact-top-area { flex-direction: column; gap: 40px; margin-bottom: 8px; }
+    .contact-info-box { padding-left: 20px; }
+    .contact-map-box { height: 280px; }
+    .contact-brand { font-size: 28px; margin-bottom: 25px; }
+}
+
+/* =================================================================
+   [5] 하단 푸터 영역
+==================================================================== */
+.footer {
+    width: 100%;
+    background-color: #2b2b2b;
+    padding: 60px 0;
+    text-align: center;
+    color: #ffffff;
+}
+
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.footer-links .bar {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 10px;
+}
+
+.instagram-handle {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.company-info {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.8;
+}

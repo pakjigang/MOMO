@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Montserrat:wght@400;700&display=swap');
+
+/* =================================================================
+   [0] 전체 초기화 및 공통 스타일
+==================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    color: #333333; /* 기본 바디 텍스트 가독성을 위해 어두운 톤으로 변경 */
+    overflow-x: hidden;
+    background-color: #ffffff;
+}
+
+/* =================================================================
+   [1] GNB 상단 헤더 영역
+==================================================================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 5%;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95); /* 미니멀 무드에 맞춰 흰색 반투명으로 세련되게 변경 */
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.logo {
+    color: #111111;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none !important; /* 밑줄 강제 제거 */
+    color: #111111 !important;        /* 밑줄 색상도 글자색을 따라가도록 강제 */
+    cursor: pointer;
+}
+
+.nav a {
+    color: #555555;
+    text-decoration: none;
+    margin: 0 40px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav a:hover {
+    color: #E06C35;
+}
+
+.consult-btn {
+    background-color: #E06C35;
+    color: #ffffff;
+    border: none;
+    padding: 10px 25px;
+    text-align: center;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.consult-btn:hover {
+    transform: scale(1.05);
+    background-color: #b84f20;
+}
+
+/* =================================================================
+   [2] 포트폴리오 인트로 영역
+==================================================================== */
+.intro-section {
+    position: relative;
+    width: 100%;
+    height: 900px;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 52px;
+}
+
+.vector-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.intro-title-area {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.main-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 70px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #000000;
+}
+
+.orange-quote {
+    color: #E06C35;
+    display: inline-block;
+    margin: 0 8px;
+    font-family: sans-serif;
+}
+
+/* =================================================================
+   [3] PROCESS 텍스트 차오르는 애니메이션 (추천 1)
+==================================================================== */
+.process-section {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 20px 0 150px 0;
+}
+
+.process-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.process-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 50px 0;
+    border-bottom: 1px solid #e5e5e5;
+    
+    /* 💡 가로선은 가만히 두고, 글자만 안에서 밀고 올라오게 설정 */
+    overflow: hidden; 
+}
+
+/* 숫자와 텍스트를 감싸서 올려줄 준비 */
+.process-num, .process-text {
+    opacity: 0;
+    transform: translateY(100%); /* 완전히 바닥에 숨겨둠 */
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s linear;
+}
+
+/* 스크롤 감지되면 제자리로 슥! */
+.process-row.visible .process-num {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0s; /* 숫자가 먼저 뜨고 */
+}
+
+.process-row.visible .process-text {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s; /* 텍스트가 미세하게 뒤따라옴 */
+}
+
+/* 주황색 넘버링 */
+.process-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #E06C35;
+    width: 120px;
+    line-height: 1;
+}
+
+.process-text {
+    flex: 1;
+}
+
+.process-text h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 14px;
+    line-height: 1.2;
+}
+
+.process-text p {
+    font-size: 16px;
+    color: #555555;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: -0.3px;
+}
+
+/* ❌ 기존 page-active(5번 주황색 고정) 스타일 삭제로 완벽하게 초기화 */
+
+/* =================================================================
+   [9] 다크 그레이 하단 푸터 영역
+==================================================================== */
+.footer {
+    width: 100%;
+    background-color: #2b2b2b;
+    padding: 60px 0;
+    text-align: center;
+    color: #ffffff;
+}
+
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.footer-links .bar {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 10px;
+}
+
+.instagram-handle {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.company-info {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.8;
+}

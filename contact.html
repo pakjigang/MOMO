@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOMODESIGNLAB - CONTACT</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+
+    <link rel="stylesheet" href="./contactcss/contact.css">
+</head>
+<body>
+
+    <!-- 헤더 -->
+    <header class="header">
+        <a href="index.html" class="logo">MOMODESIGNLAB</a>
+        <nav class="nav">
+            <a href="about.html">ABOUT</a>
+            <a href="porto.html">PORTOFOLIO</a>
+            <a href="process.html">PROCESS</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+        <div class="header-btn">
+            <button class="consult-btn">상담하기</button>
+        </div>
+    </header>
+
+    <!-- 인트로 비주얼 영역 -->
+    <section class="intro-section">
+        <svg class="vector-bg" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <line x1="705" y1="0" x2="705" y2="150" stroke="#000000" stroke-width="0.8" opacity="0.25"/>
+            <line x1="710" y1="410" x2="710" y2="600" stroke="#000000" stroke-width="0.8" opacity="0.25"/>
+            <path d="M-50,270 C300,320 400,100 705,150" stroke="#000000" stroke-width="0.8" opacity="0.25"/>
+            <path d="M710,410 C900,320 1100,450 1500,280" stroke="#000000" stroke-width="0.8" opacity="0.25"/>
+        </svg>
+
+        <div class="intro-title-area">
+            <h1 class="main-title">
+                <span class="orange-quote">“</span> CONTACT <span class="orange-quote">”</span>
+            </h1>
+        </div>
+    </section>
+
+    <!-- 💡 CONTACT 섹션 -->
+    <section class="contact-section">
+        <div class="contact-container">
+            
+            <!-- 상단 영역: 회사 정보 & 지도 -->
+            <div class="contact-top-area motion-target">
+                <div class="contact-info-box">
+                    <h2 class="contact-brand">MOMO <span class="orange-text">Design</span></h2>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span class="info-label">TEL</span>
+                            <p class="info-val">1588-3123</p>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">주소</span>
+                            <p class="info-val">부산 수영구 연수로 252번길 6 3층</p>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">이메일</span>
+                            <p class="info-val">momodesignlab@naver.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-map-box">
+                    <!-- 지도 배경 이미지가 없어도 형태가 보이도록 내부에 플레이스홀더 추가 -->
+                    <div class="mock-map">
+                        <img src="./images/지도.png" alt="지도 이미지" class="map-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단 영역: 입력 폼 -->
+            <div class="contact-bottom-area motion-target">
+                <div class="contact-title-area">
+                    <h3>CONTACT</h3>
+                    <p>인테리어 문의 및 협업은 언제든지 <span class="orange-bold">가능</span>합니다.</p>
+                </div>
+                
+                <form class="contact-form" onsubmit="return false;">
+                    <div class="input-group">
+                        <input type="text" placeholder="이름" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" placeholder="이메일" required>
+                    </div>
+                    <div class="input-group">
+                        <textarea placeholder="문의 내용을 입력하세요." rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">문의하기</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+    
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="#">이용약관</a>
+                <span class="bar">|</span>
+                <a href="#">개인정보처리방침</a>
+            </div>
+            <p class="instagram-handle">@ momodesignlab</p>
+            
+            <div class="company-info">
+                <p>모모디자인</p>
+                <p>TEL : 1588-3123</p>
+                <p>momodesignlab@naver.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 🛠️ 자바스크립트 수정 완료 (정확히 CONTACT 요소를 감시합니다) -->
+    <script>
+        const contactObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { 
+            threshold: 0.15 
+        });
+
+        // 감시 대상을 .motion-target 클래스로 통일해서 정확하게 잡아냅니다.
+        const elements = document.querySelectorAll('.motion-target');
+        elements.forEach(el => {
+            contactObserver.observe(el);
+        });
+    </script>
+</body>
+</html>

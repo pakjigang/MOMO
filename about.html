@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOMODESIGNLAB - CONTACT</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+
+    <link rel="stylesheet" href="./aboutcss/about.css">
+</head>
+<body>
+
+    <!-- 헤더 -->
+    <header class="header">
+        <a href="index.html" class="logo">MOMODESIGNLAB</a>
+        <nav class="nav">
+            <a href="about.html">ABOUT</a>
+            <a href="porto.html">PORTOFOLIO</a>
+            <a href="process.html">PROCESS</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+        <div class="header-btn">
+            <button class="consult-btn">상담하기</button>
+        </div>
+    </header>
+
+    <!-- 인트로 비주얼 영역 -->
+    <section class="intro-section">
+        <svg class="vector-bg" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <line x1="705" y1="0" x2="705" y2="150" stroke="#000000" stroke-width="0.8" opacity="0.25"/>
+            <line x1="710" y1="410" x2="710" y2="600" stroke="#000000" stroke-width="0.8" opacity="0.25"/>
+            <path d="M-50,270 C300,320 400,100 705,150" stroke="#000000" stroke-width="0.8" opacity="0.25"/>
+            <path d="M710,410 C900,320 1100,450 1500,280" stroke="#000000" stroke-width="0.8" opacity="0.25"/>
+        </svg>
+
+        <div class="intro-title-area">
+            <h1 class="main-title">
+                <span class="orange-quote">“</span> ABOUT <span class="orange-quote">”</span>
+            </h1>
+        </div>
+    </section>
+
+    <section class="about-section">
+    <div class="about-container">
+        
+        <div class="about-row">
+            <div class="about-text">
+                <h2 class="label">01. SIMPLE</h2>
+                <h3>Aesthetic of emptiness</h3>
+                <p>우리는 수백 가지의 오브젝트보다 하나의 마스터피스를 만들고자 합니다. 간결한 아름다움과 그 디자인적 가치를 수면 위로 끌어올리는 것이 모모디자인의 철학입니다.</p>
+            </div>
+            <div class="about-img"><img src="./images/Rectangle 34.png" alt="심플 디자인"></div>
+        </div>
+
+        <div class="about-row reverse">
+            <div class="about-text">
+                <h2 class="label">02. INVALUABLE</h2>
+                <h3>Beyond Value</h3>
+                <p>고객님의 니즈를 현실로 만들어내는 귀중한 여정을 준비합니다. 정해진 기간과 합리적인 견적으로 가치 있는 공간, 선물 같은 공간을 만드는 것이 목표입니다.</p>
+            </div>
+            <div class="about-img"><img src="./images/Rectangle 34-1.png" alt="가치 있는 공간"></div>
+        </div>
+
+        <div class="about-row">
+            <div class="about-text">
+                <h2 class="label">03. COMMUNICATION</h2>
+                <h3>Having faith</h3>
+                <p>공간의 미학적 형식과 정서적 깊이가 조응하는 디자인을 추구합니다. 과거에서 현재를 거쳐 앞으로도 끊임없이 진화할 효율적이고 실용적인 공간을 만듭니다.</p>
+            </div>
+            <div class="about-img"><img src="./images/minh-pham-OtXADkUh3-I-unsplash.jpg" alt="소통하는 디자인"></div>
+        </div>
+    </div>
+</section>                      
+    
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="#">이용약관</a>
+                <span class="bar">|</span>
+                <a href="#">개인정보처리방침</a>
+            </div>
+            <p class="instagram-handle">@ momodesignlab</p>
+            
+            <div class="company-info">
+                <p>모모디자인</p>
+                <p>TEL : 1588-3123</p>
+                <p>momodesignlab@naver.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 🛠️ 자바스크립트 수정 완료 (정확히 CONTACT 요소를 감시합니다) -->
+    <script>
+        const contactObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { 
+            threshold: 0.15 
+        });
+
+        // 감시 대상을 .motion-target 클래스로 통일해서 정확하게 잡아냅니다.
+        const elements = document.querySelectorAll('.motion-target');
+        elements.forEach(el => {
+            contactObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
